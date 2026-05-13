@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Reem Salama — Frontend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--bg2:#111118;--bg3:#16161f;--surface:#1c1c28;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --gold:#c9a84c;--gold2:#e8c96a;--gold3:rgba(201,168,76,0.12);
+  --text:#f0ede8;--text2:#9b9688;--text3:#6b6860;
+  --font-display:'Cormorant Garamond',serif;--font-body:'Outfit',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* ── PARTICLES ── */
+#particles-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.5}
+
+/* ── WHATSAPP FLOATING BUTTON ── */
+.wa-float{
+  position:fixed;bottom:32px;right:32px;z-index:9999;
+  width:56px;height:56px;
+  background:#25D366;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(37,211,102,.4);
+  text-decoration:none;
+  transition:transform .3s,box-shadow .3s;
+  animation:waEntrance .6s ease 1.2s both;
+}
+.wa-float:hover{transform:scale(1.12) translateY(-3px);box-shadow:0 12px 36px rgba(37,211,102,.55)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+.wa-float::before{
+  content:'';position:absolute;inset:-5px;border-radius:50%;
+  border:2px solid rgba(37,211,102,.45);
+  animation:waPulse 2.5s ease-in-out infinite;
+}
+@keyframes waPulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.2);opacity:0}}
+@keyframes waEntrance{from{opacity:0;transform:scale(.4) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.wa-tip{
+  position:absolute;right:66px;top:50%;transform:translateY(-50%);
+  background:var(--surface);border:1px solid var(--border2);
+  color:var(--text);font-size:11px;letter-spacing:1px;text-transform:uppercase;
+  padding:6px 14px;border-radius:3px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+  font-family:var(--font-body);
+}
+.wa-float:hover .wa-tip{opacity:1}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:0 48px;background:rgba(10,10,15,0.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);transition:all .3s}
+.nav-inner{max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:72px}
+.nav-logo{font-family:var(--font-display);font-size:26px;font-weight:600;letter-spacing:2px;color:var(--gold2)}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center}
+.nav-links a{font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);text-decoration:none;transition:color .3s;position:relative;padding:4px 0}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--gold2)}.nav-links a:hover::after{width:100%}
+/* Nav CV download button */
+.nav-cv{
+  padding:7px 18px;background:transparent;color:var(--gold);
+  font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  border:1px solid rgba(201,168,76,.4);border-radius:2px;
+  cursor:pointer;transition:all .3s;text-decoration:none;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.nav-cv:hover{background:var(--gold3);border-color:var(--gold);transform:translateY(-1px)}
+.nav-cv svg{width:12px;height:12px;fill:currentColor;flex-shrink:0}
+.mobile-toggle{display:none;background:none;border:none;cursor:pointer;color:var(--text);flex-direction:column;gap:5px}
+.mobile-toggle span{display:block;width:24px;height:1.5px;background:currentColor;transition:.3s}
+.mobile-menu{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--bg2);border-bottom:1px solid var(--border);padding:24px 48px;flex-direction:column;gap:0}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:14px 0;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--text2);text-decoration:none;border-bottom:1px solid var(--border);transition:color .3s}
+.mobile-menu a:hover{color:var(--gold2)}
+
+/* ── HERO ── */
+#home{min-height:100vh;display:flex;align-items:center;padding:100px 48px 60px;position:relative;overflow:hidden;z-index:1}
+.hero-bg-lines{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(201,168,76,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.025) 1px,transparent 1px);background-size:80px 80px;animation:gridMove 20s linear infinite}
+@keyframes gridMove{0%{background-position:0 0}100%{background-position:80px 80px}}
+.hero-bg-glow{position:absolute;top:-200px;right:-100px;width:700px;height:700px;background:radial-gradient(ellipse,rgba(201,168,76,0.07) 0%,transparent 65%);pointer-events:none;animation:glowPulse 4s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
+.hero-inner{max-width:1300px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 380px;gap:80px;align-items:center;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:28px;opacity:0;animation:slideUp .7s ease .2s forwards}
+.hero-tag::before{content:'';display:block;width:30px;height:1px;background:var(--gold)}
+.hero-name{font-family:var(--font-display);font-size:clamp(3.2rem,5.5vw,5rem);font-weight:300;line-height:1.05;letter-spacing:1px;color:var(--text);margin-bottom:12px;opacity:0;animation:slideUp .7s ease .35s forwards}
+.hero-name em{font-style:italic;color:var(--gold2)}
+.hero-title-line{font-family:var(--font-display);font-size:clamp(1.2rem,2vw,1.6rem);font-weight:300;font-style:italic;color:var(--text2);margin-bottom:32px;letter-spacing:1px;opacity:0;animation:slideUp .7s ease .5s forwards}
+.hero-desc{font-size:15px;line-height:1.85;color:var(--text2);max-width:520px;margin-bottom:48px;font-weight:300;opacity:0;animation:slideUp .7s ease .65s forwards}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:slideUp .7s ease .8s forwards}
+@keyframes slideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-img-wrap{position:relative;opacity:0;animation:fadeInRight .9s ease .4s forwards}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+.hero-img-frame{position:relative;width:300px;height:370px;margin:0 auto}
+.hero-img-frame::before{content:'';position:absolute;top:14px;left:14px;right:-14px;bottom:-14px;border:1px solid var(--gold);border-radius:4px;opacity:.4;z-index:0;animation:framePulse 3s ease-in-out infinite}
+@keyframes framePulse{0%,100%{opacity:.3}50%{opacity:.6}}
+.hero-img-frame img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:4px;position:relative;z-index:1;filter:grayscale(10%) contrast(1.05)}
+.tech-chip{position:absolute;background:var(--surface);border:1px solid var(--border2);padding:8px 14px;border-radius:20px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);white-space:nowrap;animation:float 3s ease-in-out infinite}
+.chip-1{top:10%;right:-50px;animation-delay:0s}.chip-2{top:45%;right:-60px;animation-delay:.8s}.chip-3{bottom:20%;right:-40px;animation-delay:1.6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* Buttons */
+.btn-gold{padding:14px 36px;background:linear-gradient(135deg,var(--gold),#a07828);color:#0a0a0f;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;border-radius:2px;transition:all .3s;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(201,168,76,.3)}
+.btn-outline{padding:14px 36px;background:transparent;color:var(--text);font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--border2);cursor:pointer;border-radius:2px;transition:all .3s;display:inline-flex;align-items:center;gap:10px}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+/* Download CV button — golden outline style with download icon */
+.btn-cv{
+  padding:14px 36px;background:transparent;color:var(--gold);
+  font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;
+  border:1px solid rgba(201,168,76,.5);cursor:pointer;border-radius:2px;
+  transition:all .3s;display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+}
+.btn-cv:hover{background:var(--gold3);border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 26px rgba(201,168,76,.18)}
+.btn-cv svg{width:14px;height:14px;fill:currentColor;flex-shrink:0}
+
+/* ── SECTIONS ── */
+section{padding:110px 48px;position:relative;z-index:1}
+.section-inner{max-width:1300px;margin:0 auto}
+.section-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.section-label::before{content:'';display:block;width:30px;height:1px;background:var(--gold)}
+.section-heading{font-family:var(--font-display);font-size:clamp(2.2rem,3.5vw,3.5rem);font-weight:300;color:var(--text);line-height:1.1;margin-bottom:16px}
+.section-heading em{font-style:italic;color:var(--gold2)}
+.section-divider{width:60px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin-bottom:60px}
+
+/* ── ABOUT ── */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:60px}
+.about-text p{font-size:15px;line-height:1.9;color:var(--text2);margin-bottom:24px;font-weight:300}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-top:40px}
+.stat{background:var(--bg3);padding:28px 24px;transition:background .3s}
+.stat:hover{background:var(--surface)}
+.stat .num{font-family:var(--font-display);font-size:3rem;font-weight:300;color:var(--gold2);line-height:1;margin-bottom:8px}
+.stat .lbl{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3)}
+.about-cards{display:flex;flex-direction:column;gap:20px}
+.about-card{background:var(--surface);border:1px solid var(--border);border-left:2px solid var(--gold);padding:28px 24px;border-radius:0 4px 4px 0;transition:border-color .3s,transform .3s}
+.about-card:hover{border-left-color:var(--gold2);transform:translateX(4px)}
+.about-card h3{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.about-card p,.about-card li{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:6px}
+.about-card strong{color:var(--text)}
+.about-card ul{list-style:none;padding:0}
+.about-card li{padding-left:16px;position:relative}
+.about-card li::before{content:'—';position:absolute;left:0;color:var(--gold);font-size:12px}
+
+/* ── SKILLS ── */
+#skills{background:var(--bg)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.skill-item{background:var(--bg);padding:28px 24px;transition:background .3s;position:relative;overflow:hidden}
+.skill-item::after{content:'';position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);width:0;transition:width .6s ease}
+.skill-item:hover{background:var(--bg3)}.skill-item:hover::after{width:100%}
+.skill-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.skill-name{font-size:14px;font-weight:500;color:var(--text);letter-spacing:.5px}
+.skill-cat{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3)}
+.skill-pct{font-family:var(--font-display);font-size:2rem;font-weight:300;color:var(--gold2);margin-bottom:12px}
+.skill-bar{width:100%;height:2px;background:var(--border2);border-radius:1px;overflow:hidden}
+.skill-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:1px;width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+
+/* ── PROJECTS ── */
+#projects{background:var(--bg2)}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.project-card{background:var(--bg3);border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:all .35s;position:relative}
+.project-card:hover{border-color:rgba(201,168,76,.25);transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.project-img-wrap{position:relative;width:100%;height:160px;overflow:hidden;cursor:pointer;display:block}
+.project-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s ease;filter:grayscale(20%) brightness(.9)}
+.project-card:hover .project-img-wrap img{transform:scale(1.06);filter:grayscale(0%) brightness(1)}
+.img-overlay{position:absolute;inset:0;background:rgba(10,10,15,.55);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.project-img-wrap:hover .img-overlay{opacity:1}
+.overlay-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:8px 18px;border-radius:2px}
+.project-body{padding:20px}
+.project-num{font-family:var(--font-display);font-size:2rem;font-weight:300;color:rgba(201,168,76,.15);line-height:1;margin-bottom:8px}
+.project-title{font-family:var(--font-display);font-size:1.2rem;font-weight:400;color:var(--text);margin-bottom:8px}
+.project-desc{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:14px;font-weight:300}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tag{font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border:1px solid rgba(201,168,76,.25);color:var(--gold);border-radius:2px}
+.project-link{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);text-decoration:none;transition:gap .3s}
+.project-link:hover{gap:12px}
+
+/* ── CONTACT ── */
+#contact{background:var(--bg)}
+.contact-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+.contact-text p{font-size:15px;color:var(--text2);line-height:1.9;font-weight:300;margin-bottom:32px}
+.contact-items{display:flex;flex-direction:column;gap:1px;background:var(--border)}
+.contact-item{display:flex;align-items:center;gap:20px;padding:18px 24px;background:var(--bg3);text-decoration:none;transition:background .3s}
+.contact-item:hover{background:var(--surface)}
+.c-icon{width:38px;height:38px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--gold)}
+.c-label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:3px}
+.c-val{font-size:13px;color:var(--text);font-weight:400}
+.contact-form-wrap{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:40px}
+.contact-form-wrap h3{font-family:var(--font-display);font-size:2rem;font-weight:300;color:var(--text);margin-bottom:28px;line-height:1.2}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.form-group label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+.form-group input,.form-group textarea{background:var(--bg2);border:1px solid var(--border2);color:var(--text);font-family:var(--font-body);font-size:14px;padding:12px 16px;border-radius:3px;outline:none;transition:border-color .3s,box-shadow .3s;resize:none}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.08)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--text3)}
+.form-group textarea{min-height:120px}
+.form-group input.error,.form-group textarea.error{border-color:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.08)}
+.form-error{font-size:11px;color:#f87171;letter-spacing:.5px;margin-top:5px;display:none}
+.form-error.show{display:block}
+.form-submit{width:100%;margin-top:4px}
+.form-success{display:none;text-align:center;padding:20px 16px;color:var(--gold);font-size:13px;letter-spacing:1px;text-transform:uppercase;border:1px solid rgba(201,168,76,.2);border-radius:3px;background:rgba(201,168,76,.05);line-height:1.8;margin-top:16px}
+.form-success.show{display:block}
+.availability{display:flex;align-items:center;gap:12px;padding:14px 20px;border:1px solid rgba(201,168,76,.2);border-radius:4px;margin-bottom:28px}
+.dot{width:8px;height:8px;background:#4ade80;border-radius:50%;flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(74,222,128,.2)}50%{box-shadow:0 0 0 6px rgba(74,222,128,.1)}}
+.avail-text{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--text2)}
+
+/* ── FOOTER ── */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:40px 48px;z-index:1;position:relative}
+.footer-inner{max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.footer-logo{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--gold2);letter-spacing:2px}
+.footer-copy{font-size:12px;color:var(--text3);letter-spacing:.5px}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--text3);text-decoration:none;transition:color .3s}
+.footer-links a:hover{color:var(--gold)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity .7s ease,transform .7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.stagger>*:nth-child(1){transition-delay:.05s}.stagger>*:nth-child(2){transition-delay:.15s}.stagger>*:nth-child(3){transition-delay:.25s}.stagger>*:nth-child(4){transition-delay:.35s}.stagger>*:nth-child(5){transition-delay:.45s}.stagger>*:nth-child(6){transition-delay:.55s}.stagger>*:nth-child(7){transition-delay:.65s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){.projects-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:50px}
+  .hero-img-frame{width:260px;height:320px;margin:0 auto}
+  .tech-chip{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-layout{grid-template-columns:1fr}
+  .nav-cv{display:none}
+}
+@media(max-width:768px){
+  nav{padding:0 20px}section{padding:80px 20px}#home{padding:90px 20px 50px}
+  .nav-links{display:none}.mobile-toggle{display:flex}.mobile-menu{padding:20px}
+  .projects-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr}
+  .hero-img-frame{width:240px;height:295px}
+  footer{padding:28px 20px}.footer-inner{flex-direction:column;gap:14px;text-align:center}
+  .form-row{grid-template-columns:1fr}
+  .wa-float{bottom:22px;right:20px;width:50px;height:50px}
+  .wa-float svg{width:26px;height:26px}
+  .wa-tip{display:none}
+}
+@media(max-width:480px){
+  .hero-name{font-size:2.6rem}.hero-btns{flex-direction:column}
+  .btn-gold,.btn-outline,.btn-cv{justify-content:center}
+  .about-stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- WHATSAPP STICKY BUTTON -->
+<a class="wa-float" href="https://wa.me/201095501766" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <span class="wa-tip">WhatsApp Me</span>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">RS</div>
+    <ul class="nav-links">
+      <li><a href="#home" onclick="closeMenu()">Home</a></li>
+      <li><a href="#about" onclick="closeMenu()">About</a></li>
+      <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+      <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+      <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+      <li>
+        <a href="./Reem_Slama_CV..pdf" download="Reem_Salama_CV..pdf" class="nav-cv">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Download CV
+        </a>
+      </li>
+    </ul>
+    <button class="mobile-toggle" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#skills" onclick="closeMenu()">Skills</a>
+    <a href="#projects" onclick="closeMenu()">Projects</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+    <a href="./Reem_Slama_CV..pdf" download="Reem_Salama_CV..pdf" style="color:var(--gold)">⬇ Download CV</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-bg-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">Frontend Developer</div>
+      <h1 class="hero-name">Hi, I'm <em>Reem<br>Salama</em></h1>
+      <p class="hero-title-line">Crafting Modern Web Experiences</p>
+      <p class="hero-desc">I design and build modern, responsive web applications that combine clean code with intuitive design. Specialized in React, JavaScript, and the full spectrum of frontend technologies.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-gold">Get In Touch &#8594;</a>
+        <a href="#projects" class="btn-outline">View Projects</a>
+        <a href="./Reem_Slama_CV..pdf" download="Reem_Salama_CV..pdf" class="btn-cv">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Download CV
+        </a>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <div class="hero-img-frame">
+        <img src="./images/ReeMA.jpeg" alt="Reem Salama"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">About Me</div>
+    <h2 class="section-heading">Passionate about <em>beautiful,</em><br>functional interfaces</h2>
+    <div class="section-divider"></div>
+    <div class="about-grid">
+      <div class="reveal-left">
+        <div class="about-text">
+          <p>I'm a Frontend Developer with a Bachelor's degree in Computer Science and Artificial Intelligence from Helwan University (Class of 2025, Very Good). I specialize in turning complex problems into simple, beautiful, and intuitive designs.</p>
+          <p>My passion lies in building web experiences that are not just visually appealing, but performant, accessible, and a joy to use.</p>
+        </div>
+        <div class="about-stats">
+          <div class="stat"><div class="num">10+</div><div class="lbl">Projects Built</div></div>
+          <div class="stat"><div class="num">9+</div><div class="lbl">Technologies</div></div>
+          <div class="stat"><div class="num">2+</div><div class="lbl">Years Learning &amp; Working</div></div>
+          <div class="stat"><div class="num">2025</div><div class="lbl">Graduating</div></div>
+        </div>
+      </div>
+      <div class="about-cards stagger reveal-right">
+        <div class="about-card reveal">
+          <h3>&#127891; Education</h3>
+          <p><strong>B.Sc. Computer &amp; Artificial Intelligence</strong></p>
+          <p>Helwan University, Egypt &middot; 2025 &middot; Very Good</p>
+        </div>
+        <div class="about-card reveal">
+          <h3>&#128188; What I Do</h3>
+          <ul>
+            <li>Responsive web apps with React</li>
+            <li>UI/UX design &amp; implementation</li>
+            <li>REST API integration</li>
+            <li>Performance-optimized frontends</li>
+          </ul>
+        </div>
+        <div class="about-card reveal">
+          <h3>&#128483; Languages</h3>
+          <p><strong>Arabic</strong> &mdash; Native</p>
+          <p><strong>English</strong> &mdash; Professional Proficiency</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Skills</div>
+    <h2 class="section-heading">Technologies &amp; <em>Expertise</em></h2>
+    <div class="section-divider"></div>
+    <div class="skills-grid">
+      <div class="skill-item reveal"><div class="skill-top"><span class="skill-name">HTML5</span><span class="skill-cat">Frontend</span></div><div class="skill-pct">95%</div><div class="skill-bar"><div class="skill-fill" data-w="95"></div></div></div>
+      <div class="skill-item reveal"><div class="skill-top"><span class="skill-name">CSS3</span><span class="skill-cat">Frontend</span></div><div class="skill-pct">90%</div><div class="skill-bar"><div class="skill-fill" data-w="90"></div></div></div>
+      <div class="skill-item reveal"><div class="skill-top"><span class="skill-name">Bootstrap</span><span class="skill-cat">Frontend</span></div><div class="skill-pct">85%</div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+      <div class="skill-item reveal"><div class="skill-top"><span class="skill-name">TailwindCSS</span><span class="skill-cat">Frontend</span></div><div class="skill-pct">80%</div><div class="skill-bar"><div class="skill-fill" data-w="80"></div></div></div>
+      <div class="skill-item reveal"><div class="skill-top"><span class="skill-name">React</span><span class="skill-cat">Frontend</span></div><div class="skill-pct">80%</div><div class="skill-bar"><div class="skill-fill" data-w="80"></div></div></div>
+      <div class="skill-item reveal"><div class="skill-top"><span class="skill-name">JavaScript</span><span class="skill-cat">Frontend</span></div><div class="skill-pct">75%</div><div class="skill-bar"><div class="skill-fill" data-w="75"></div></div></div>
+      <div class="skill-item reveal"><div class="skill-top"><span class="skill-name">REST API</span><span class="skill-cat">Backend</span></div><div class="skill-pct">75%</div><div class="skill-bar"><div class="skill-fill" data-w="75"></div></div></div>
+      <div class="skill-item reveal"><div class="skill-top"><span class="skill-name">Responsive Design</span><span class="skill-cat">UI/UX</span></div><div class="skill-pct">90%</div><div class="skill-bar"><div class="skill-fill" data-w="90"></div></div></div>
+      <div class="skill-item reveal"><div class="skill-top"><span class="skill-name">Git &amp; GitHub</span><span class="skill-cat">Tools</span></div><div class="skill-pct">80%</div><div class="skill-bar"><div class="skill-fill" data-w="80"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Work</div>
+    <h2 class="section-heading">My <em>Projects</em></h2>
+    <div class="section-divider"></div>
+    <div class="projects-grid stagger">
+
+      <div class="project-card reveal">
+        <a class="project-img-wrap" href="https://reem-radwan.github.io/Mr_Dentist_Clinic/" target="_blank" rel="noopener">
+          <img src="./images/Screenshot (414).png" alt="MR-Dentist Project" loading="lazy"/>
+          <div class="img-overlay"><span class="overlay-label">View Site &#8599;</span></div>
+        </a>
+        <div class="project-body">
+          <div class="project-num">01</div>
+          <h3 class="project-title">MR-Dentist Clinic</h3>
+          <p class="project-desc">Responsive dental clinic website with services, doctor profiles, and appointment booking.</p>
+          <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive</span></div>
+          <a href="https://reem-radwan.github.io/Mr_Dentist_Clinic/" class="project-link" target="_blank">Live Demo &#8594;</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <a class="project-img-wrap" href="https://reem-radwan.github.io/BrewCafe/" target="_blank" rel="noopener">
+          <img src="./images/Screenshot (415).png" alt="Brew &amp; Bless Cafe" loading="lazy"/>
+          <div class="img-overlay"><span class="overlay-label">View Site &#8599;</span></div>
+        </a>
+        <div class="project-body">
+          <div class="project-num">02</div>
+          <h3 class="project-title">Brew &amp; Bless Café</h3>
+          <p class="project-desc">Modern café website with interactive menu, reviews, and location details.</p>
+          <div class="project-tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+          <a href="https://reem-radwan.github.io/BrewCafe/" class="project-link" target="_blank">Live Demo &#8594;</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <a class="project-img-wrap" href="https://reem-radwan.github.io/E-commerce-Site/" target="_blank" rel="noopener">
+          <img src="./images/Screenshot (416).png" alt="E-Commerce" loading="lazy"/>
+          <div class="img-overlay"><span class="overlay-label">View Site &#8599;</span></div>
+        </a>
+        <div class="project-body">
+          <div class="project-num">03</div>
+          <h3 class="project-title">E-Commerce Platform</h3>
+          <p class="project-desc">Full-featured shop with product listing, cart, and user authentication.</p>
+          <div class="project-tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+          <a href="https://reem-radwan.github.io/E-commerce-Site/" class="project-link" target="_blank">Live Demo &#8594;</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <a class="project-img-wrap" href="https://reem-radwan.github.io/Weather-Site/" target="_blank" rel="noopener">
+          <img src="./images/Screenshot (417).png" alt="Weather App" loading="lazy"/>
+          <div class="img-overlay"><span class="overlay-label">View Site &#8599;</span></div>
+        </a>
+        <div class="project-body">
+          <div class="project-num">04</div>
+          <h3 class="project-title">Weather App</h3>
+          <p class="project-desc">Real-time weather forecasting by city search, powered by live API data.</p>
+          <div class="project-tags"><span class="tag">API</span><span class="tag">JavaScript</span><span class="tag">Responsive</span></div>
+          <a href="https://reem-radwan.github.io/Weather-Site/" class="project-link" target="_blank">Live Demo &#8594;</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <a class="project-img-wrap" href="https://reem-radwan.github.io/My--Todo-List/" target="_blank" rel="noopener">
+          <img src="./images/Screenshot (418).png" alt="To-Do List" loading="lazy"/>
+          <div class="img-overlay"><span class="overlay-label">View Site &#8599;</span></div>
+        </a>
+        <div class="project-body">
+          <div class="project-num">05</div>
+          <h3 class="project-title">To-Do List App</h3>
+          <p class="project-desc">React task manager with local storage persistence and full CRUD operations.</p>
+          <div class="project-tags"><span class="tag">React</span><span class="tag">Local Storage</span></div>
+          <a href="https://reem-radwan.github.io/My--Todo-List/" class="project-link" target="_blank">Live Demo &#8594;</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <a class="project-img-wrap" href="https://real-estate-13la.vercel.app/" target="_blank" rel="noopener">
+          <img src="./images/Screenshot (419).png" alt="Freelance Website" loading="lazy"/>
+          <div class="img-overlay"><span class="overlay-label">View Site &#8599;</span></div>
+        </a>
+        <div class="project-body">
+          <div class="project-num">06</div>
+          <h3 class="project-title">Freelance Website</h3>
+          <p class="project-desc">Portfolio site for a construction freelancer with services and project gallery.</p>
+          <div class="project-tags"><span class="tag">React</span><span class="tag">Portfolio</span></div>
+          <a href="https://real-estate-13la.vercel.app/" class="project-link" target="_blank">Live Demo &#8594;</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <a class="project-img-wrap" href="https://real-estate-13la.vercel.app/" target="_blank" rel="noopener">
+          <img src="./images/Screenshot (420).png" alt="Prometheus Website" loading="lazy"/>
+          <div class="img-overlay"><span class="overlay-label">View Site &#8599;</span></div>
+        </a>
+        <div class="project-body">
+          <div class="project-num">07</div>
+          <h3 class="project-title">Prometheus Website (Freelance)</h3>
+          <p class="project-desc">Portfolio site for a construction freelancer with services and project gallery.</p>
+          <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+          <a href="https://real-estate-13la.vercel.app/" class="project-link" target="_blank">Live Demo &#8594;</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <a class="project-img-wrap" href="https://reem-radwan.github.io/Real-Estate-Invoice/" target="_blank" rel="noopener">
+          <img src="./images/Screenshot (425).png" alt="Realestate Invoice" loading="lazy"/>
+          <div class="img-overlay"><span class="overlay-label">View Site &#8599;</span></div>
+        </a>
+        <div class="project-body">
+          <div class="project-num">08</div>
+          <h3 class="project-title">Realestate Invoice</h3>
+          <p class="project-desc">A responsive landing page for managing and displaying real estate invoice details and payment summaries.</p>
+          <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+          <a href="https://reem-radwan.github.io/Real-Estate-Invoice/" class="project-link" target="_blank">Live Demo &#8594;</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <a class="project-img-wrap" href="https://reem-radwan.github.io/Dental-Clinic/" target="_blank" rel="noopener">
+          <img src="./images/Screenshot (426).png" alt="Dental Clinic" loading="lazy"/>
+          <div class="img-overlay"><span class="overlay-label">View Site &#8599;</span></div>
+        </a>
+        <div class="project-body">
+          <div class="project-num">09</div>
+          <h3 class="project-title">Dental Clinic</h3>
+          <p class="project-desc">A multi-section responsive website for a dental clinic. Includes services, doctors, and an easy online appointment booking flow.</p>
+          <div class="project-tags"><span class="tag">React.js</span></div>
+          <a href="https://reem-radwan.github.io/Dental-Clinic/" class="project-link" target="_blank">Live Demo &#8594;</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img-wrap" style="cursor:default;background:var(--bg2);display:flex;align-items:center;justify-content:center">
+          <img src="./images/Screenshot (21).png" alt="Careery Assistant" loading="lazy"/>
+        </div>
+        <div class="project-body">
+          <div class="project-num">10</div>
+          <h3 class="project-title">Careery Assistant</h3>
+          <p class="project-desc">Career recommendation platform suggesting majors based on grades and preferences.</p>
+          <div class="project-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">ML</span></div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <a class="project-img-wrap" href="https://reem-radwan.github.io/Realestate-Map/" target="_blank" rel="noopener">
+          <img src="./images/Screenshot (424).png" alt="Realestate Map" loading="lazy"/>
+          <div class="img-overlay"><span class="overlay-label">View Site &#8599;</span></div>
+        </a>
+        <div class="project-body">
+          <div class="project-num">11</div>
+          <h3 class="project-title">Real Estate Map</h3>
+          <p class="project-desc">An interactive map dashboard for visualizing real estate company locations &amp; projects. Features marker clustering, search, category filters, and animated map reveal.</p>
+          <div class="project-tags"><span class="tag">Leaflet.js</span><span class="tag">MarkerCluster</span><span class="tag">Babel</span></div>
+          <a href="https://reem-radwan.github.io/Realestate-Map/" class="project-link" target="_blank">Live Demo &#8594;</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Contact</div>
+    <h2 class="section-heading">Let's Work <em>Together</em></h2>
+    <div class="section-divider"></div>
+    <div class="contact-layout">
+      <div class="reveal-left">
+        <div class="contact-text">
+          <p>Ready to bring your ideas to life? I'm available for freelance projects, full-time positions, and collaborations. Let's build something great.</p>
+        </div>
+       
+        <div class="contact-items">
+          <a href="mailto:reem.slama272@gmail.com" class="contact-item">
+            <div class="c-icon">&#9993;</div>
+            <div><div class="c-label">Email</div><div class="c-val">reem.slama272@gmail.com</div></div>
+          </a>
+          <a href="tel:01095501766" class="contact-item">
+            <div class="c-icon">&#9990;</div>
+            <div><div class="c-label">Phone</div><div class="c-val">01095501766</div></div>
+          </a>
+          <a href="https://wa.me/201095501766" target="_blank" class="contact-item">
+            <div class="c-icon" style="font-size:18px">&#128241;</div>
+            <div><div class="c-label">WhatsApp</div><div class="c-val">01095501766</div></div>
+          </a>
+          <a href="https://github.com/Reem-Radwan" target="_blank" class="contact-item">
+            <div class="c-icon" style="font-size:13px;font-weight:600">GH</div>
+            <div><div class="c-label">GitHub</div><div class="c-val">Reem-Radwan</div></div>
+          </a>
+          <a href="http://www.linkedin.com/in/reem-radwan-474166323" target="_blank" class="contact-item">
+            <div class="c-icon" style="font-size:13px;font-weight:700">in</div>
+            <div><div class="c-label">LinkedIn</div><div class="c-val">reem-radwan</div></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap reveal-right">
+        <h3>Send a <em style="font-style:italic;color:var(--gold2)">Message</em></h3>
+        <form id="contactForm" onsubmit="handleSubmit(event)" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-name">Your Name</label>
+              <input id="f-name" type="text" name="name" placeholder="write your name.." required/>
+              <div class="form-error" id="nameError">Please enter your name.</div>
+            </div>
+            <div class="form-group">
+              <label for="f-email">Email Address</label>
+              <input id="f-email" type="email" name="email" placeholder="write your email.." required/>
+              <div class="form-error" id="emailError">Please enter a valid email.</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="f-subject">Subject</label>
+            <input id="f-subject" type="text" name="subject" placeholder="Project inquiry…" required/>
+            <div class="form-error" id="subjectError">Please enter a subject.</div>
+          </div>
+          <div class="form-group">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" placeholder="Tell me about your project…" required></textarea>
+            <div class="form-error" id="messageError">Please enter your message.</div>
+          </div>
+          <button type="submit" class="btn-gold form-submit" id="submitBtn">Send Message &#8594;</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          &#10003;&nbsp; Message sent — email client opened!<br>
+          <span style="font-size:11px;opacity:.8;letter-spacing:.5px;text-transform:none">Just hit Send in the email window that opened.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">RS</div>
+    <div class="footer-copy">&copy; 2025 Reem Salama &middot; Frontend Developer</div>
+    <div class="footer-links">
+      <a href="https://github.com/Reem-Radwan" target="_blank">GitHub</a>
+      <a href="http://www.linkedin.com/in/reem-radwan-474166323" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── PARTICLES ──
+const canvas=document.getElementById("particles-canvas");
+const ctx=canvas.getContext("2d");
+let particles=[];
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+resize();window.addEventListener("resize",resize);
+function createParticle(){
+  return{x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,size:Math.random()*1.5+.5,opacity:Math.random()*.4+.05,color:Math.random()>.5?"rgba(201,168,76,":"rgba(240,237,232,"}
+}
+for(let i=0;i<80;i++)particles.push(createParticle());
+function drawParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fillStyle=p.color+p.opacity+")";ctx.fill();
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=canvas.width;if(p.x>canvas.width)p.x=0;
+    if(p.y<0)p.y=canvas.height;if(p.y>canvas.height)p.y=0;
+  });
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<100){ctx.beginPath();ctx.strokeStyle="rgba(201,168,76,"+(0.08*(1-dist/100))+")";ctx.lineWidth=.5;ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.stroke()}
+    }
+  }
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ── MOBILE MENU ──
+function toggleMenu(){document.getElementById("mobileMenu").classList.toggle("open")}
+function closeMenu(){document.getElementById("mobileMenu").classList.remove("open")}
+
+// ── SCROLL REVEAL ──
+const revObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")})},{threshold:.1,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".reveal,.reveal-left,.reveal-right").forEach(el=>revObs.observe(el));
+
+// ── SKILL BARS ──
+const skillObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll(".skill-fill").forEach(b=>{setTimeout(()=>{b.style.width=b.dataset.w+"%"},150)})})},{threshold:.2});
+document.querySelectorAll(".skills-grid").forEach(el=>skillObs.observe(el));
+
+// ── NAV SCROLL ──
+window.addEventListener("scroll",()=>{document.getElementById("navbar").style.background=window.scrollY>50?"rgba(10,10,15,0.97)":"rgba(10,10,15,0.85)"});
+
+// ── CONTACT FORM ──
+function handleSubmit(e){
+  e.preventDefault();
+  const nameEl=document.getElementById("f-name"),emailEl=document.getElementById("f-email"),subjectEl=document.getElementById("f-subject"),msgEl=document.getElementById("f-message");
+  const emailReg=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  [nameEl,emailEl,subjectEl,msgEl].forEach(f=>f.classList.remove("error"));
+  document.querySelectorAll(".form-error").forEach(el=>el.classList.remove("show"));
+  let valid=true;
+  if(!nameEl.value.trim()){nameEl.classList.add("error");document.getElementById("nameError").classList.add("show");valid=false}
+  if(!emailReg.test(emailEl.value)){emailEl.classList.add("error");document.getElementById("emailError").classList.add("show");valid=false}
+  if(!subjectEl.value.trim()){subjectEl.classList.add("error");document.getElementById("subjectError").classList.add("show");valid=false}
+  if(!msgEl.value.trim()){msgEl.classList.add("error");document.getElementById("messageError").classList.add("show");valid=false}
+  if(!valid)return;
+  const subject=encodeURIComponent(subjectEl.value.trim());
+  const body=encodeURIComponent("Name: "+nameEl.value.trim()+"\nEmail: "+emailEl.value.trim()+"\n─────────────────────\n"+msgEl.value.trim());
+  const iframe=document.createElement("iframe");
+  iframe.style.display="none";
+  iframe.src="mailto:reem.slama272@gmail.com?subject="+subject+"&body="+body;
+  document.body.appendChild(iframe);
+  setTimeout(()=>{if(iframe.parentNode)document.body.removeChild(iframe)},2000);
+  e.target.reset();
+  const successEl=document.getElementById("formSuccess");
+  successEl.classList.add("show");
+  document.getElementById("contact").scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(()=>successEl.classList.remove("show"),6000);
+}
+</script>
+</body>
+</html>
